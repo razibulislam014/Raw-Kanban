@@ -1,0 +1,1033 @@
+<!doctype html>
+<html class="light" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>GlassFlow Kanban Board</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#2b8cee",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+            },
+            fontFamily: {
+              display: ["Inter"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="font-display bg-gradient-mesh min-h-screen text-white overflow-x-hidden"
+  >
+    <div class="flex flex-col h-screen">
+      <!-- Header section Start -->
+
+      <header
+        class="flex items-center justify-between px-8 py-4 glass border-b border-white/10 m-4 rounded-xl shrink-0"
+      >
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-3">
+            <div
+              class="bg-primary p-2 rounded-lg flex items-center justify-center shadow-lg shadow-primary/20"
+            >
+              <span class="material-symbols-outlined text-white">blur_on</span>
+            </div>
+            <div class="flex flex-col">
+              <h1 class="text-white text-lg font-bold leading-tight">
+                GlassFlow Kanban
+              </h1>
+              <p class="text-white/60 text-xs font-normal">
+                Project Management
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 flex-1 justify-end">
+          <div
+            class="flex h-10 w-full max-w-xs items-stretch rounded-xl glass-card overflow-hidden"
+          >
+            <div class="text-white/60 flex items-center justify-center pl-4">
+              <span class="material-symbols-outlined text-[20px]">search</span>
+            </div>
+            <input
+              class="w-full bg-transparent border-none focus:ring-0 text-white placeholder:text-white/40 text-sm px-4"
+              placeholder="Search tasks..."
+              type="text"
+            />
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              class="flex items-center justify-center w-10 h-10 rounded-xl glass-card text-white hover:bg-white/10 transition-colors"
+            >
+              <span class="material-symbols-outlined">notifications</span>
+            </button>
+            <div class="flex items-center gap-3 ml-2">
+              <div class="text-right hidden sm:block">
+                <p class="text-sm font-bold leading-none">Razibul Islam</p>
+                <p
+                  class="text-[10px] text-white/60 mt-1 uppercase tracking-wider"
+                >
+                  Product Lead
+                </p>
+              </div>
+              <div
+                class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border-2 border-primary/50"
+                style="background-image: url(&quot;./assets/Razibul.jpg&quot;)"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Header section End -->
+
+      <!-- Main Section Start -->
+
+      <main class="flex-1 flex flex-col overflow-hidden px-4 gap-6">
+        <!-- Topbar Start -->
+        <div class="flex flex-wrap justify-between items-end gap-3 px-4 pt-2">
+          <div class="flex flex-col gap-1">
+            <h2 class="text-white text-3xl font-black tracking-tight">
+              Project Alpha Board
+            </h2>
+            <p class="text-white/60 text-sm font-normal">
+              Internal redesign for the 2024 glassflow ecosystem
+            </p>
+          </div>
+          <div class="flex gap-3">
+            <button
+              class="flex items-center gap-2 glass-card px-4 py-2 rounded-lg text-sm font-bold text-white hover:bg-white/10 transition-all"
+            >
+              <span class="material-symbols-outlined text-[18px]">share</span>
+              Share
+            </button>
+            <button
+              id="createTaskBtn"
+              class="flex items-center gap-2 bg-primary px-4 py-2 rounded-lg text-sm font-bold text-white shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all"
+            >
+              <span class="material-symbols-outlined text-[18px]">add</span>
+              Create Task
+            </button>
+          </div>
+        </div>
+        <!-- Topbar End -->
+        <!-- Column Start -->
+        <div
+          class="flex-1 overflow-x-auto overflow-y-hidden pb-8 custom-scrollbar"
+        >
+          <div class="flex gap-6 px-4 h-full min-w-max">
+            <!-- TO-DO Start -->
+
+            <div
+              class="w-80 overflow-y-auto glass rounded-2xl p-4 flex flex-col gap-4 h-full"
+            >
+              <div class="flex items-center justify-between px-2 shrink-0">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="size-2 rounded-full bg-purple-400 shadow-[0_0_8px_rgba(192,132,252,0.6)]"
+                  ></span>
+                  <h3
+                    class="font-bold text-sm uppercase tracking-widest text-white/80"
+                  >
+                    To Do
+                  </h3>
+                  <span
+                    class="bg-white/10 px-2 py-0.5 rounded text-[10px] text-white/60 font-medium"
+                    >3</span
+                  >
+                </div>
+                <span
+                  class="material-symbols-outlined text-white/40 cursor-pointer hover:text-white transition-colors"
+                  >more_horiz</span
+                >
+              </div>
+              <div
+                class="flex flex-col gap-3 custom-scrollbar overflow-y-auto pr-1"
+              >
+                <div
+                  class="glass-card p-4 rounded-xl flex flex-col gap-3 group relative cursor-grab active:cursor-grabbing border border-white/20"
+                >
+                  <div
+                    class="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-40 transition-opacity"
+                  >
+                    <span class="material-symbols-outlined text-sm"
+                      >drag_indicator</span
+                    >
+                  </div>
+                  <div class="flex justify-between items-start pl-2">
+                    <span
+                      class="bg-red-500/30 text-red-200 text-[10px] font-black px-2 py-1 rounded uppercase"
+                      >High</span
+                    >
+                    <span
+                      id="editTask"
+                      class="material-symbols-outlined cursor-pointer text-white/20 group-hover:text-white/60 text-sm"
+                      >edit</span
+                    >
+                  </div>
+                  <h4 class="font-semibold text-sm pl-2">
+                    Define Design System
+                  </h4>
+                  <p class="text-xs text-white/50 line-clamp-2 pl-2">
+                    Complete the initial draft of the glassmorphism core
+                    components.
+                  </p>
+                  <div class="flex justify-between items-center mt-2 pl-2">
+                    <div class="flex -space-x-2">
+                      <div
+                        class="size-6 rounded-full border border-white/20 bg-center bg-cover"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuC4hJszEf6-Pcfs3H-PKs5GU6t-nVfHE1PbOcUQfCsMA2rnrrUiv1G4wKR_ngkNK-7VgspJnQqqR-r7fwbpSp5R08vcY9OArHr5Qizgzh9WzUlVeT3BCFod1FuP_1sUZEEC5V4fViudLrW9Q4TtEYJizOCGVUKVtlBwJ30vUcIvmCYwMyTKQMWHaL2KnQjesjF3v8QOYe8j23vgN-a2oo5TBekFZ8PQ6QbGLDrY3qw3GGrx4FZH__wiVrlJqYb6R7j1GYFqeI4zHfc&quot;);
+                        "
+                      ></div>
+                      <div
+                        class="size-6 rounded-full border border-white/20 bg-center bg-cover"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuASCzNhGEfU3kuu7f2tpyL75gG_y83hn759tx0VRb6gF6kad2cU65IBjY4MEGdCbxXaPUqMKo8Ftu5zv_i5VaXXyCBrBnM7iZPbDQXipIMvJX15CkgwU9yu5poMoEbvD1uYyduD-EtSd3-cxckd1Xgstt19Wbam7MX_H_YQOptOpLqp0YsnbRFOXGt9iJAP8Z1M9L1PSuxeB4Nab4Dw-KMP__DNIHoGHvyvWyytB68dgzJNx_KDi-aaaNKrTsa_oyLadgnkdV_yh-k&quot;);
+                        "
+                      ></div>
+                    </div>
+                    <div
+                      class="flex items-center gap-2 text-white/40 text-[10px]"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >comment</span
+                      >
+                      <span>4</span>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="glass-card p-4 rounded-xl flex flex-col gap-3 group relative cursor-grab active:cursor-grabbing border border-white/20"
+                >
+                  <div
+                    class="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-40 transition-opacity"
+                  >
+                    <span class="material-symbols-outlined text-sm"
+                      >drag_indicator</span
+                    >
+                  </div>
+                  <div class="flex justify-between items-start pl-2">
+                    <span
+                      class="bg-red-500/30 text-red-200 text-[10px] font-black px-2 py-1 rounded uppercase"
+                      >High</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-white/20 group-hover:text-white/60 text-sm"
+                      >edit</span
+                    >
+                  </div>
+                  <h4 class="font-semibold text-sm pl-2">
+                    Define Design System
+                  </h4>
+                  <p class="text-xs text-white/50 line-clamp-2 pl-2">
+                    Complete the initial draft of the glassmorphism core
+                    components.
+                  </p>
+                  <div class="flex justify-between items-center mt-2 pl-2">
+                    <div class="flex -space-x-2">
+                      <div
+                        class="size-6 rounded-full border border-white/20 bg-center bg-cover"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuC4hJszEf6-Pcfs3H-PKs5GU6t-nVfHE1PbOcUQfCsMA2rnrrUiv1G4wKR_ngkNK-7VgspJnQqqR-r7fwbpSp5R08vcY9OArHr5Qizgzh9WzUlVeT3BCFod1FuP_1sUZEEC5V4fViudLrW9Q4TtEYJizOCGVUKVtlBwJ30vUcIvmCYwMyTKQMWHaL2KnQjesjF3v8QOYe8j23vgN-a2oo5TBekFZ8PQ6QbGLDrY3qw3GGrx4FZH__wiVrlJqYb6R7j1GYFqeI4zHfc&quot;);
+                        "
+                      ></div>
+                      <div
+                        class="size-6 rounded-full border border-white/20 bg-center bg-cover"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuASCzNhGEfU3kuu7f2tpyL75gG_y83hn759tx0VRb6gF6kad2cU65IBjY4MEGdCbxXaPUqMKo8Ftu5zv_i5VaXXyCBrBnM7iZPbDQXipIMvJX15CkgwU9yu5poMoEbvD1uYyduD-EtSd3-cxckd1Xgstt19Wbam7MX_H_YQOptOpLqp0YsnbRFOXGt9iJAP8Z1M9L1PSuxeB4Nab4Dw-KMP__DNIHoGHvyvWyytB68dgzJNx_KDi-aaaNKrTsa_oyLadgnkdV_yh-k&quot;);
+                        "
+                      ></div>
+                    </div>
+                    <div
+                      class="flex items-center gap-2 text-white/40 text-[10px]"
+                    >
+                      <span class="material-symbols-outlined text-[14px]"
+                        >comment</span
+                      >
+                      <span>4</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TO-DO Ends -->
+
+            <div class="w-80 glass rounded-2xl p-4 flex flex-col gap-4 h-full">
+              <div class="flex items-center justify-between px-2 shrink-0">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="size-2 rounded-full bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.6)]"
+                  ></span>
+                  <h3
+                    class="font-bold text-sm uppercase tracking-widest text-white/80"
+                  >
+                    In Progress
+                  </h3>
+                  <span
+                    class="bg-white/10 px-2 py-0.5 rounded text-[10px] text-white/60 font-medium"
+                    >2</span
+                  >
+                </div>
+                <span
+                  class="material-symbols-outlined text-white/40 cursor-pointer hover:text-white transition-colors"
+                  >more_horiz</span
+                >
+              </div>
+              <div
+                class="flex flex-col gap-3 custom-scrollbar overflow-y-auto pr-1"
+              >
+                <div
+                  class="glass-card p-4 rounded-xl flex flex-col gap-3 group relative cursor-grab border border-white/10"
+                >
+                  <div
+                    class="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-40 transition-opacity"
+                  >
+                    <span class="material-symbols-outlined text-sm"
+                      >drag_indicator</span
+                    >
+                  </div>
+                  <div class="flex justify-between items-start pl-2">
+                    <span
+                      class="bg-blue-500/30 text-blue-200 text-[10px] font-black px-2 py-1 rounded uppercase"
+                      >Medium</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-white/20 group-hover:text-white/60 text-sm"
+                      >edit</span
+                    >
+                  </div>
+                  <h4 class="font-semibold text-sm pl-2">
+                    Mobile App Prototype
+                  </h4>
+                  <div
+                    class="h-24 rounded-lg bg-cover bg-center mb-1 mx-2"
+                    style="
+                      background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuAXLbMf8kwOJjSjzu94pwjDYFgipq2NJt3I_KBuU3WlicDWu3Iviq4S5ZQyoP0L5NpSjJuhDmlB_rF8G0WHTuIqyMkQGl7Jz9XYMnSwxEnhURBbG194_EHBqIh21Px2zhV2MbHCpswTdvhAFl1FsJ4EaXPE65Lpw2iDqaHILGF3bXsKH6BmRNl6zsFwa9hns3i-Hqfd_Lvg4xatU71xb_1tIgeWrSLEHU_DnxfzthsDGLFllxCM6B8SKo1GuIHs6AsPvKvfcVHVc0U&quot;);
+                    "
+                  ></div>
+                  <p class="text-xs text-white/50 pl-2">
+                    Working on the interactions for the main screen.
+                  </p>
+                  <div class="flex justify-between items-center mt-2 pl-2">
+                    <div class="flex -space-x-2">
+                      <div
+                        class="size-6 rounded-full border border-white/20 bg-center bg-cover"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuCREWLMVt2lPRLMwl8gaY2D6ccJxblNmYXhssLlVQ52uckL9VCuPsKCfygCAoEAFAbVfVFuL1OkIAYsLD-G3eCBGEg4CancdNR-887jnDJreZya0GZEz7UO1MhOBfIHq-jOSTX1NJAKCoN35oLkkj32bLGMozSQBnVrBPdmQRfSzlwHLSVCQe5Jx8V6T9of2x2pu9Dp_SYWucfw2PED_TVJtozz8ZxwiDKAHjwK2ULEJtJm1rLEcmaFe9kS0oe4MQ3Qq1EPIP0ojIo&quot;);
+                        "
+                      ></div>
+                      <div
+                        class="size-6 rounded-full border border-white/20 bg-center bg-cover"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuDVACbY4FZBppxdC1ig70l54zjpjifzsxYlnNahRhGQGUQbfSgF6yFEb3EQOP0V-lBWOnv7hlUZRniDmFeTiSKrg9HHceLWNv1Qr9MQTzLw5aN5zKSSPGL1xNT56a3rFQGT_GRAPD8WNyLZ3wSmfjlNjDCnVG3v-dXS4aPCJLnSNOdzWeN3vy7O0SmBZoFTNQQyLOc0l5A-UoyldMUSFlTzN9v3crW2jcp_N_58mUm-IDUTEcjhhrnqMapxnZrQ681qR53H8C4q6V4&quot;);
+                        "
+                      ></div>
+                    </div>
+                    <div
+                      class="flex items-center gap-3 text-white/40 text-[10px]"
+                    >
+                      <div class="flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[14px]"
+                          >checklist</span
+                        >
+                        <span>8/12</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-80 glass rounded-2xl p-4 flex flex-col gap-4 h-full">
+              <div class="flex items-center justify-between px-2 shrink-0">
+                <div class="flex items-center gap-2">
+                  <span
+                    class="size-2 rounded-full bg-green-400 shadow-[0_0_8px_rgba(74,222,128,0.6)]"
+                  ></span>
+                  <h3
+                    class="font-bold text-sm uppercase tracking-widest text-white/80"
+                  >
+                    Done
+                  </h3>
+                  <span
+                    class="bg-white/10 px-2 py-0.5 rounded text-[10px] text-white/60 font-medium"
+                    >12</span
+                  >
+                </div>
+                <span
+                  class="material-symbols-outlined text-white/40 cursor-pointer hover:text-white transition-colors"
+                  >more_horiz</span
+                >
+              </div>
+              <div class="flex flex-col gap-3 overflow-y-auto pr-1">
+                <div
+                  class="glass-card p-4 rounded-xl flex flex-col gap-3 group relative opacity-70 hover:opacity-100 transition-all cursor-grab border border-white/10"
+                >
+                  <div
+                    class="absolute left-2 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-40 transition-opacity"
+                  >
+                    <span class="material-symbols-outlined text-sm"
+                      >drag_indicator</span
+                    >
+                  </div>
+                  <div class="flex justify-between items-start pl-2">
+                    <span
+                      class="bg-gray-500/30 text-gray-200 text-[10px] font-black px-2 py-1 rounded uppercase"
+                      >Archived</span
+                    >
+                    <span
+                      class="material-symbols-outlined text-green-400 text-sm"
+                      >check_circle</span
+                    >
+                  </div>
+                  <h4
+                    class="font-semibold text-sm line-through text-white/60 pl-2"
+                  >
+                    Brand Styleguide
+                  </h4>
+                  <p class="text-xs text-white/40 pl-2">
+                    Approved by the stakeholders on Nov 12th.
+                  </p>
+                  <div class="flex justify-between items-center mt-2 pl-2">
+                    <div
+                      class="size-6 rounded-full border border-white/20 bg-center bg-cover"
+                      style="
+                        background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuC1YtVKgaSeza8Kwi2V1YmsNNJBsQTWWx_jAOrm50HM2e7zkE5BhJxF3B13jZzVruv4iqnzrYUTTF8LHgVTeXVHP-RBD-YFAdzPgWZHI3bQsr2Fez6bpwJFKnrAwn1_9kWy6pNp_ODApCQvtVkGXFo_yh3-TAzZuqZPP1FtalnIRIaURVSnVSeJUnkB1DioaIqkqWV2RTmebLOO13qmaPzEAmJeNPgJRUxCC5MtMJEYSp2esYG93vPrK6y8_E_kghmIxGa58nJZdxA&quot;);
+                      "
+                    ></div>
+                    <span class="text-[10px] text-white/30 font-medium"
+                      >Completed</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-80 h-full flex items-start">
+              <button
+                id="addColumn"
+                class="w-full glass hover:bg-white/20 border-2 border-dashed border-white/20 transition-all rounded-2xl flex flex-col items-center justify-center py-12 gap-3 group"
+              >
+                <div
+                  class="size-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-primary/30 group-hover:scale-110 transition-all shadow-xl shadow-black/10"
+                >
+                  <span class="material-symbols-outlined text-2xl">add</span>
+                </div>
+                <span
+                  class="font-bold text-sm uppercase tracking-widest text-white/60 group-hover:text-white"
+                  >Add Column</span
+                >
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- Create New Column Modal -->
+
+      <div
+        id="modal"
+        class="hidden font-display bg-gradient-mesh text-white overflow-hidden relative"
+      >
+        <div
+          class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
+        >
+          <div
+            class="w-full max-w-md mx-4 bg-black/50 glass-modal rounded-[2rem] overflow-hidden p-8 flex flex-col gap-8"
+          >
+            <div class="flex flex-col gap-2">
+              <h3 class="text-2xl font-black tracking-tight text-white">
+                Create New Column
+              </h3>
+              <p class="text-white/60 text-sm">
+                Organize your workflow with a custom board stage.
+              </p>
+            </div>
+            <div class="flex flex-col gap-6">
+              <div class="flex flex-col gap-2">
+                <label
+                  class="text-[10px] font-bold uppercase tracking-widest text-white/50 ml-1"
+                  >Column Name</label
+                >
+                <div
+                  class="glass-card rounded-xl overflow-hidden border-white/20"
+                >
+                  <input
+                    class="w-full bg-transparent border-none focus:ring-0 text-white placeholder:text-white/30 px-5 py-4 text-base"
+                    placeholder="e.g., Quality Assurance"
+                    type="text"
+                  />
+                </div>
+              </div>
+              <div class="flex flex-col gap-3">
+                <label
+                  class="text-[10px] font-bold uppercase tracking-widest text-white/50 ml-1"
+                  >Column Identifier Color</label
+                >
+                <div class="flex items-center gap-4 px-1">
+                  <div class="relative">
+                    <input
+                      checked=""
+                      class="hidden color-radio"
+                      id="color-purple"
+                      name="color"
+                      type="radio"
+                    />
+                    <label
+                      class="block size-6 rounded-full bg-purple-400 shadow-[0_0_12px_rgba(192,132,252,0.6)] cursor-pointer hover:scale-110 transition-transform"
+                      for="color-purple"
+                    ></label>
+                  </div>
+                  <div class="relative">
+                    <input
+                      class="hidden color-radio"
+                      id="color-blue"
+                      name="color"
+                      type="radio"
+                    />
+                    <label
+                      class="block size-6 rounded-full bg-blue-400 shadow-[0_0_12px_rgba(96,165,250,0.6)] cursor-pointer hover:scale-110 transition-transform"
+                      for="color-blue"
+                    ></label>
+                  </div>
+                  <div class="relative">
+                    <input
+                      class="hidden color-radio"
+                      id="color-green"
+                      name="color"
+                      type="radio"
+                    />
+                    <label
+                      class="block size-6 rounded-full bg-green-400 shadow-[0_0_12px_rgba(74,222,128,0.6)] cursor-pointer hover:scale-110 transition-transform"
+                      for="color-green"
+                    ></label>
+                  </div>
+                  <div class="relative">
+                    <input
+                      class="hidden color-radio"
+                      id="color-orange"
+                      name="color"
+                      type="radio"
+                    />
+                    <label
+                      class="block size-6 rounded-full bg-orange-400 shadow-[0_0_12px_rgba(251,146,60,0.6)] cursor-pointer hover:scale-110 transition-transform"
+                      for="color-orange"
+                    ></label>
+                  </div>
+                  <div class="relative">
+                    <input
+                      class="hidden color-radio"
+                      id="color-pink"
+                      name="color"
+                      type="radio"
+                    />
+                    <label
+                      class="block size-6 rounded-full bg-pink-400 shadow-[0_0_12px_rgba(244,114,182,0.6)] cursor-pointer hover:scale-110 transition-transform"
+                      for="color-pink"
+                    ></label>
+                  </div>
+                  <div class="relative">
+                    <input
+                      class="hidden color-radio"
+                      id="color-cyan"
+                      name="color"
+                      type="radio"
+                    />
+                    <label
+                      class="block size-6 rounded-full bg-cyan-400 shadow-[0_0_12px_rgba(34,211,238,0.6)] cursor-pointer hover:scale-110 transition-transform"
+                      for="color-cyan"
+                    ></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-4 mt-2">
+              <button
+                id="closeModal"
+                class="flex-1 glass-card hover:bg-white/10 text-white font-bold py-4 rounded-2xl transition-all active:scale-95 border-white/10"
+              >
+                Cancel
+              </button>
+              <button
+                class="flex-[1.5] bg-primary relative overflow-hidden text-white font-black py-4 rounded-2xl shadow-xl shadow-primary/40 hover:scale-[1.02] active:scale-95 transition-all"
+              >
+                <div
+                  class="absolute inset-0 bg-gradient-to-tr from-white/20 to-transparent pointer-events-none"
+                ></div>
+                <div
+                  class="absolute top-0 left-0 right-0 h-px bg-white/30"
+                ></div>
+                Create Column
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Create New Column Modal -->
+
+      <!-- Task Details -->
+
+      <div id="taskDetails" class="flex hidden flex-col relative">
+        <div
+          class="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-sm"
+        >
+          <div
+            class="w-full max-w-xl h-full bg-black/50 glass-modal shadow-2xl flex flex-col animate-in slide-in-from-right duration-300"
+          >
+            <div
+              class="p-6 flex items-center justify-between border-b border-white/10 shrink-0"
+            >
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary">task</span>
+                <h2 class="text-lg font-bold tracking-tight">Task Details</h2>
+              </div>
+              <button
+                id="taskClose"
+                class="p-2 hover:bg-white/10 rounded-lg transition-colors text-white/60 hover:text-white"
+              >
+                <span class="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            <div class="flex-1 overflow-y-auto p-8 custom-scrollbar space-y-8">
+              <div class="space-y-2">
+                <label
+                  class="text-[10px] uppercase font-black tracking-widest text-white/40 pl-1"
+                  >Task Title</label
+                >
+                <input
+                  class="w-full glass-card border-white/10 rounded-xl px-4 py-3 text-lg font-semibold focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all bg-transparent placeholder:text-white/20"
+                  placeholder="Enter task title..."
+                  type="text"
+                  value="Define Design System"
+                />
+              </div>
+              <div class="space-y-2">
+                <label
+                  class="text-[10px] uppercase font-black tracking-widest text-white/40 pl-1"
+                  >Description</label
+                >
+                <div
+                  class="glass-card rounded-xl border-white/10 overflow-hidden"
+                >
+                  <div
+                    class="flex items-center gap-1 p-2 border-b border-white/5 bg-white/5"
+                  >
+                    <button
+                      class="p-1.5 hover:bg-white/10 rounded text-white/60"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >format_bold</span
+                      >
+                    </button>
+                    <button
+                      class="p-1.5 hover:bg-white/10 rounded text-white/60"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >format_italic</span
+                      >
+                    </button>
+                    <button
+                      class="p-1.5 hover:bg-white/10 rounded text-white/60"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >format_list_bulleted</span
+                      >
+                    </button>
+                    <button
+                      class="p-1.5 hover:bg-white/10 rounded text-white/60"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >link</span
+                      >
+                    </button>
+                    <div class="w-px h-4 bg-white/10 mx-1"></div>
+                    <button
+                      class="p-1.5 hover:bg-white/10 rounded text-white/60"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >image</span
+                      >
+                    </button>
+                  </div>
+                  <textarea
+                    class="w-full bg-transparent border-none focus:ring-0 text-sm text-white/80 p-4 resize-none placeholder:text-white/20"
+                    placeholder="Describe this task in detail..."
+                    rows="6"
+                  >
+Complete the initial draft of the glassmorphism core components. This includes the grid system, the basic layout structures, and the primary glass effect variables across light and dark modes.</textarea
+                  >
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="space-y-3">
+                  <label
+                    class="text-[10px] uppercase font-black tracking-widest text-white/40 pl-1"
+                    >Assignees</label
+                  >
+                  <div class="flex items-center gap-2">
+                    <div class="flex -space-x-3">
+                      <div
+                        class="size-10 rounded-full border-2 border-primary/40 bg-center bg-cover"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuC4hJszEf6-Pcfs3H-PKs5GU6t-nVfHE1PbOcUQfCsMA2rnrrUiv1G4wKR_ngkNK-7VgspJnQqqR-r7fwbpSp5R08vcY9OArHr5Qizgzh9WzUlVeT3BCFod1FuP_1sUZEEC5V4fViudLrW9Q4TtEYJizOCGVUKVtlBwJ30vUcIvmCYwMyTKQMWHaL2KnQjesjF3v8QOYe8j23vgN-a2oo5TBekFZ8PQ6QbGLDrY3qw3GGrx4FZH__wiVrlJqYb6R7j1GYFqeI4zHfc&quot;);
+                        "
+                      ></div>
+                      <div
+                        class="size-10 rounded-full border-2 border-primary/40 bg-center bg-cover"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuASCzNhGEfU3kuu7f2tpyL75gG_y83hn759tx0VRb6gF6kad2cU65IBjY4MEGdCbxXaPUqMKo8Ftu5zv_i5VaXXyCBrBnM7iZPbDQXipIMvJX15CkgwU9yu5poMoEbvD1uYyduD-EtSd3-cxckd1Xgstt19Wbam7MX_H_YQOptOpLqp0YsnbRFOXGt9iJAP8Z1M9L1PSuxeB4Nab4Dw-KMP__DNIHoGHvyvWyytB68dgzJNx_KDi-aaaNKrTsa_oyLadgnkdV_yh-k&quot;);
+                        "
+                      ></div>
+                    </div>
+                    <button
+                      class="size-10 rounded-full glass border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors"
+                    >
+                      <span class="material-symbols-outlined text-sm">add</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="space-y-2">
+                  <label
+                    class="text-[10px] uppercase font-black tracking-widest text-white/40 pl-1"
+                    >Priority</label
+                  >
+                  <div class="relative">
+                    <select
+                      class="w-full glass-card border-white/10 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/50 bg-transparent appearance-none cursor-pointer"
+                    >
+                      <option class="bg-slate-900" selected="" value="high">
+                        High Priority
+                      </option>
+                      <option class="bg-slate-900" value="medium">
+                        Medium Priority
+                      </option>
+                      <option class="bg-slate-900" value="low">
+                        Low Priority
+                      </option>
+                    </select>
+                    <span
+                      class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-white/40"
+                      >expand_more</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <label
+                    class="text-[10px] uppercase font-black tracking-widest text-white/40 pl-1"
+                    >Checklist</label
+                  >
+                  <span
+                    class="text-[10px] font-bold text-primary/80 bg-primary/10 px-2 py-0.5 rounded"
+                    >60% Complete</span
+                  >
+                </div>
+                <div class="space-y-2">
+                  <div
+                    class="flex items-center gap-3 glass-card p-3 rounded-xl border-white/5 group hover:border-white/10 transition-all"
+                  >
+                    <div
+                      class="size-5 rounded border border-white/20 flex items-center justify-center text-primary bg-primary/10"
+                    >
+                      <span class="material-symbols-outlined text-[16px]"
+                        >check</span
+                      >
+                    </div>
+                    <span
+                      class="text-sm text-white/80 line-through decoration-white/40"
+                      >Define primary color palette</span
+                    >
+                    <button
+                      class="ml-auto opacity-0 group-hover:opacity-100 p-1 rounded text-white/20 hover:text-red-400 transition-all"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >delete</span
+                      >
+                    </button>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 glass-card p-3 rounded-xl border-white/5 group hover:border-white/10 transition-all"
+                  >
+                    <div
+                      class="size-5 rounded border border-white/20 flex items-center justify-center"
+                    ></div>
+                    <span class="text-sm text-white/80"
+                      >Design card components with blurs</span
+                    >
+                    <button
+                      class="ml-auto opacity-0 group-hover:opacity-100 p-1 rounded text-white/20 hover:text-red-400 transition-all"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >delete</span
+                      >
+                    </button>
+                  </div>
+                  <div
+                    class="flex items-center gap-3 glass-card p-3 rounded-xl border-white/5 group hover:border-white/10 transition-all"
+                  >
+                    <div
+                      class="size-5 rounded border border-white/20 flex items-center justify-center"
+                    ></div>
+                    <span class="text-sm text-white/80"
+                      >Establish typography scale</span
+                    >
+                    <button
+                      class="ml-auto opacity-0 group-hover:opacity-100 p-1 rounded text-white/20 hover:text-red-400 transition-all"
+                    >
+                      <span class="material-symbols-outlined text-sm"
+                        >delete</span
+                      >
+                    </button>
+                  </div>
+                  <button
+                    class="flex items-center gap-2 text-xs font-bold text-white/40 hover:text-white transition-colors pl-1 pt-2"
+                  >
+                    <span class="material-symbols-outlined text-sm"
+                      >add_circle</span
+                    >
+                    Add Item
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div
+              class="p-6 border-t border-white/10 flex items-center justify-end gap-3 bg-white/5 shrink-0"
+            >
+              <button
+                class="px-6 py-2 rounded-xl text-sm font-bold text-white/60 hover:text-white hover:bg-white/10 transition-all"
+              >
+                Cancel
+              </button>
+              <button
+                class="px-8 py-2.5 rounded-xl text-sm font-bold text-white bg-primary glass shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all border-white/20"
+              >
+                Save Changes
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Task Details -->
+
+      <!-- Create Task -->
+
+      <div
+        id="createTask"
+        class="hidden font-display bg-background-light relative overflow-hidden"
+      >
+        <!-- Modal Overlay -->
+        <div
+          class="fixed inset-0 z-50 flex items-center justify-center bg-black/20 dark:bg-black/40 backdrop-blur-sm p-4"
+        >
+          <!-- Modal Container -->
+          <div
+            class="glass-card w-full bg-black/50 max-w-[640px] rounded-xl shadow-2xl flex flex-col overflow-hidden max-h-[95vh]"
+          >
+            <!-- Header -->
+            <div class="flex items-center justify-between px-8 pt-8 pb-4">
+              <h1 class="text-white text-2xl font-bold tracking-tight">
+                Create New Task
+              </h1>
+              <button
+                id="closeCreateTask"
+                class="text-white/70 hover:text-primary transition-colors"
+              >
+                <span class="material-symbols-outlined">close</span>
+              </button>
+            </div>
+            <!-- Scrollable Content -->
+            <div class="px-8 pb-8 flex-1 overflow-y-auto space-y-6">
+              <!-- Task Title Input -->
+              <div class="flex flex-col gap-2">
+                <label class="text-white/90 text-sm font-semibold"
+                  >Task Title</label
+                >
+                <input
+                  class="w-full glass-card border-white/10 rounded-xl px-4 py-3 text-base font-semibold focus:ring-2 focus:ring-primary/50 focus:border-primary/50 transition-all bg-transparent placeholder:text-white/20"
+                  placeholder="e.g. Design Glassmorphism UI Components"
+                  type="text"
+                />
+              </div>
+              <!-- Description Textarea -->
+              <div class="flex flex-col gap-2">
+                <label class="text-white/90 text-sm font-semibold"
+                  >Description</label
+                >
+                <textarea
+                  class="glass-input bg-transparent w-full min-h-32 rounded-lg p-4 text-white placeholder:text-[#617589] dark:placeholder:text-white/40 focus:ring-2 focus:ring-primary/50 outline-none transition-all resize-none"
+                  placeholder="Add more details about this task..."
+                ></textarea>
+              </div>
+              <!-- Grid for Date and Assignee -->
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Calendar Picker Section -->
+                <div class="flex flex-col gap-2">
+                  <label class="text-white/90 text-sm font-semibold"
+                    >Due Date</label
+                  >
+                  <div class="glass-input rounded-lg p-4">
+                    <div class="flex items-center justify-between mb-2">
+                      <button class="text-white">
+                        <span class="material-symbols-outlined text-sm"
+                          >chevron_left</span
+                        >
+                      </button>
+                      <p class="text-white text-xs font-bold">October 2023</p>
+                      <button class="text-white">
+                        <span class="material-symbols-outlined text-sm"
+                          >chevron_right</span
+                        >
+                      </button>
+                    </div>
+                    <div class="grid grid-cols-7 text-center gap-1">
+                      <span class="text-[10px] font-bold text-gray-500">S</span>
+                      <span class="text-[10px] font-bold text-gray-500">M</span>
+                      <span class="text-[10px] font-bold text-gray-500">T</span>
+                      <span class="text-[10px] font-bold text-gray-500">W</span>
+                      <span class="text-[10px] font-bold text-gray-500">T</span>
+                      <span class="text-[10px] font-bold text-gray-500">F</span>
+                      <span class="text-[10px] font-bold text-gray-500">S</span>
+                      <!-- Calendar Days Simplified -->
+                      <div
+                        class="flex items-center justify-center h-6 w-full text-xs text-white/70"
+                      >
+                        1
+                      </div>
+                      <div
+                        class="flex items-center justify-center h-6 w-full text-xs text-white/70"
+                      >
+                        2
+                      </div>
+                      <div
+                        class="flex items-center justify-center h-6 w-full text-xs text-white/70"
+                      >
+                        3
+                      </div>
+                      <div
+                        class="flex items-center justify-center h-6 w-full text-xs text-white bg-primary rounded-full"
+                      >
+                        4
+                      </div>
+                      <div
+                        class="flex items-center justify-center h-6 w-full text-xs text-white/70"
+                      >
+                        5
+                      </div>
+                      <div
+                        class="flex items-center justify-center h-6 w-full text-xs text-white/70"
+                      >
+                        6
+                      </div>
+                      <div
+                        class="flex items-center justify-center h-6 w-full text-xs text-white/70"
+                      >
+                        7
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <!-- Assignee Section -->
+                <div class="flex flex-col gap-2">
+                  <label class="text-white/90 text-sm font-semibold"
+                    >Assign To</label
+                  >
+                  <div class="glass-input rounded-lg p-4 flex flex-col gap-3">
+                    <div
+                      class="flex items-center justify-between bg-white/20 dark:bg-white/5 p-2 rounded-lg border border-white/20"
+                    >
+                      <span class="text-xs text-white/70"
+                        >Select team member</span
+                      >
+                      <span
+                        class="material-symbols-outlined text-sm dark:text-white"
+                        >expand_more</span
+                      >
+                    </div>
+                    <div class="flex -space-x-2 overflow-hidden py-2">
+                      <div
+                        class="inline-block size-8 rounded-full ring-2 ring-white/50 dark:ring-black/20 bg-cover bg-center"
+                        data-alt="Team member profile avatar 1"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBlE2GHA4NiUI5Z5QeB-E17xxiICvMCigxRRT1EYdS8-9ZP7BwcijuquOdujF5XB0lrjvXZZWdBU1PEn-6dHPl0Mf4oYjsBNs39WtUmKxZznhujaOcnyWxWpcbQB49BF_YEXoMzvMqWzTHQIwHfR9ip33w_AUg3GFLLiR49uJNxttbVVudwX-4ylV_ms8RDv2pdSMH_mcmNQAoCD_jzf5hN3D_kjq2f7VIoZ9Px-p-s9s2YpkBN2TYO46YeHsBciZgvfQDZNSQOl14&quot;);
+                        "
+                      ></div>
+                      <div
+                        class="inline-block size-8 rounded-full ring-2 ring-white/50 dark:ring-black/20 bg-cover bg-center"
+                        data-alt="Team member profile avatar 2"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBtpjp4rvcqNBZJ6QvB2gfpGZFDQ7LRvEK4P90XeZUkC61SjYL374Sb_iRJyxg_vVCK3NOuLiG54YrUDKGi37q_sX8TnSKhYFeVz54PLR9Bq4DviKoV3xBRNwddLJBiHDnL9NNeCd0orB90dF91rjXQbbbLbHP7qiru6fCCCl4X3kcVwhYCcYcGGTy9uJHhAEHY94Ah7eE0Rx71zl0q1LX6SycXGmOOjfQNxBVc6wjE3xmsbocOPyg59BjnXchL1qUR_krbfR4foXk&quot;);
+                        "
+                      ></div>
+                      <div
+                        class="inline-block size-8 rounded-full ring-2 ring-white/50 dark:ring-black/20 bg-cover bg-center"
+                        data-alt="Team member profile avatar 3"
+                        style="
+                          background-image: url(&quot;https://lh3.googleusercontent.com/aida-public/AB6AXuBs-ZZzKnj5rFncXNIJUR3n2gHHd-IWy7tGgULMF3OUIOj7XIxLJOIk1deM-NBADGbq1ieQV8nbr5-dYRPgzDEkHK9il-hwGQ4wc0OTLG7VaHOf3cmsMsLR3JlWIajBrX4R1sb3RoGQLl1Cz_nSlq9iJr_h4Dfl0o0CVBQl4FckppJ494qRZs67sql8Rl22m1JUnW3UtlDUq7XJUfVDTv1XhPWugGo71NkPgJyuu8QitNswdydq3pMFS6MJh_3Hh8CGDXeoNHdWWYU&quot;);
+                        "
+                      ></div>
+                      <div
+                        class="inline-block size-8 rounded-full ring-2 ring-white/50 dark:ring-black/20 bg-gray-200 dark:bg-gray-700 flex items-center justify-center text-[10px] font-bold text-gray-500 dark:text-gray-400"
+                      >
+                        +5
+                      </div>
+                    </div>
+                    <p class="text-[11px] text-[#111418]/60 dark:text-white/40">
+                      3 members selected for this task
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Footer / Actions -->
+            <div
+              class="px-8 py-6 flex items-center justify-end gap-3 border-t border-white/20"
+            >
+              <button
+                class="px-6 h-12 rounded-lg font-bold text-sm text-white border border-white/30 hover:bg-white/10 transition-all"
+              >
+                Cancel
+              </button>
+              <button
+                class="px-8 h-12 rounded-lg font-bold text-sm text-white bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20 transition-all flex items-center gap-2"
+              >
+                <span class="material-symbols-outlined text-sm">add_task</span>
+                Create Task
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Create Task -->
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>
