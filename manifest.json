@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Color Picker Pro",
+  "version": "1.0",
+  "description": "Easily find and copy any color from any website using a modern eyedropper tool.",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Pick a Color"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ]
+}
